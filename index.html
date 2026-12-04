@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antônio José Ramos Cunha | Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--s:#fff;--ink:#0f1b2d;--mu:#4b5a70;--ln:#cdd6e2;--ac:#2447f5;--ai:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1524;--s:#142036;--ink:#e8eef8;--mu:#9db0c9;--ln:#263650;--ac:#7d97ff;--ai:#0c1524}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+.w{max-width:60rem;margin:auto;padding:0 1.5rem}
+h1,h2{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;letter-spacing:-.03em;margin:0 0 1.2rem}
+h1{font-size:clamp(2.8rem,10vw,7rem);line-height:.95;font-weight:800}
+h1 span{display:block;color:var(--ac)}
+h2{font-size:2rem}.mu{color:var(--mu)}.hero{padding:3rem 0}
+section{padding:3rem 0;border-top:1px solid var(--ln)}
+.b{display:inline-block;margin:0 .6rem .6rem 0;padding:.75rem 1.2rem;border:1.5px solid var(--ink);border-radius:.6rem;color:inherit;background:none;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.p{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+.t{display:inline-block;margin:0 .5rem .5rem 0;padding:.3rem .9rem;border:1px solid var(--ln);background:var(--s);border-radius:99px;font-weight:500}
+nav{display:flex;gap:1.2rem;padding:1.2rem 0}nav a{color:var(--mu);text-decoration:none}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const GH = "https://github.com/antoniojramos-dev",
+  LI = "https://www.linkedin.com/in/ant%C3%B4nio-jos%C3%A9-ramos-cunha-748ab63a8",
+  EM = "antoniojose040408@gmail.com";
+const skills = ["UI/UX Design","Prototipação","Experiência do usuário","Python","React","Desenvolvimento front-end","Lógica de programação","Avaliação de riscos","Trabalho em equipe"];
+const certs = ["Python Basics","Create High-Fidelity Designs and Prototypes in Figma","Building AI Agents: Fundamentals to Advanced","Design de Experiência e Prototipação","Learn Tailwind CSS"];
+const Tags = ({l}) => <p>{l.map(x => <span className="t" key={x}>{x}</span>)}</p>;
+const Btn = ({p, ...r}) => <a className={"b" + (p ? " p" : "")} target="_blank" rel="noopener noreferrer" {...r} />;
+const Sec = ({id, t, children}) => <section id={id}><h2>{t}</h2>{children}</section>;
+
+function App() {
+  const [ok, setOk] = React.useState(false);
+  const copy = () => navigator.clipboard?.writeText(EM).then(() => setOk(true));
+  return (
+    <div className="w">
+      <nav>{[["sobre","Sobre"],["skills","Competências"],["projetos","Projetos"],["contato","Contato"]].map(([i,n]) => <a key={i} href={"#"+i}>{n}</a>)}</nav>
+      <div className="hero">
+        <p className="mu">Estudante de Engenharia da Computação, São Luís (MA)</p>
+        <h1>Antônio José <span>Ramos Cunha</span></h1>
+        <p className="mu" style={{maxWidth:"36rem"}}>Uno design de interfaces e desenvolvimento front-end para criar produtos digitais claros e fáceis de usar. Busco uma oportunidade de estágio em tecnologia.</p>
+        <Btn p href={GH}>GitHub</Btn><Btn href={LI}>LinkedIn</Btn><Btn href={"mailto:" + EM} target="_self">E-mail</Btn>
+      </div>
+      <Sec id="sobre" t="Sobre mim">
+        <p>Sou graduando em Engenharia da Computação no CEUMA (2026 a 2031), em São Luís. Tenho forte interesse em desenvolvimento de software e em design de experiência do usuário. Acredito que bons produtos digitais nascem do equilíbrio entre qualidade técnica e uma experiência pensada para as pessoas.</p>
+        <p>Trabalho com UI/UX, criando layouts organizados, hierarquia visual e protótipos, e aprofundo meus estudos em Python e React para levar ideias do protótipo à implementação.</p>
+      </Sec>
+      <Sec id="skills" t="Competências e certificados"><Tags l={skills} /><Tags l={certs} /></Sec>
+      <Sec id="projetos" t="Projetos">
+        <p className="mu">Código-fonte, estudos e projetos em andamento, sempre atualizados no meu perfil.</p>
+        <Btn p href={GH + "?tab=repositories"}>Abrir repositórios</Btn>
+      </Sec>
+      <Sec id="contato" t="Contato">
+        <Btn href={"mailto:" + EM} target="_self">{EM}</Btn><Btn href={LI}>LinkedIn</Btn><Btn href={GH}>GitHub</Btn>
+        <p><button className="b" onClick={copy}>{ok ? "E-mail copiado" : "Copiar e-mail"}</button></p>
+      </Sec>
+      <p className="mu" style={{padding:"2rem 0"}}>© {new Date().getFullYear()} Antônio José Ramos Cunha</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script></body></html>
